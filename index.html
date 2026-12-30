@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neap underwater hotel</title>
+<meta name="description" content="Neap, a concept site for a fictional underwater hotel: pick one of nine villas, fly to it, dive into its bedroom and scroll through the rooms like a film.">
+<meta property="og:title" content="Neap underwater hotel">
+<meta property="og:description" content="Pick a villa, dive into its bedroom, scroll through the rooms like a film. Design concept, fictional hotel.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://servicecentrnational003-afk.github.io/neap-concept/">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/neap-concept/promo/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Reem+Kufi:wght@400;500&display=swap">
+<style>
+:root{--bg:#dff3f1;--field:#b9e4e1;--ink:#042f3a;--soft:#2a5963;--line:#8cc6c5;--lamp:#ffb961;--deep:#042f3a;--n:0}
+:root.night{--bg:#04202d;--field:#07303f;--ink:#e6f6f5;--soft:#a3c8cd;--line:#1f5567}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .6s,color .6s}
+h1,h2,h3,.word{font-family:"Reem Kufi",Figtree,sans-serif;font-weight:400;line-height:1.06;word-spacing:.09em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.main{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--lamp);color:#3a2205;font-weight:600;text-decoration:none}
+.main:hover{background:#ffcb87}
+
+/* Stage */
+#film{position:relative;height:1500vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#0b5a68;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage canvas,#stage .flat{position:absolute;inset:0;width:100%;height:100%}
+#clips{position:absolute;inset:0;overflow:hidden;pointer-events:none;filter:brightness(calc(1 - .5*var(--n))) saturate(calc(1 - .15*var(--n))) hue-rotate(calc(12deg*var(--n)))}
+#clips video{position:absolute;max-width:none;opacity:0;object-fit:fill}
+#stage::before{content:"";position:absolute;inset:0;z-index:1;background:#03222c;opacity:0;transition:opacity .3s;pointer-events:none}
+#stage.cut::before{opacity:1}
+#stage.wait{cursor:progress}#stage.wait .pin i{animation:breathe .9s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.4)}}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#042f3a99,#042f3a00 18%),linear-gradient(0deg,#03222ce6,#03222c99 20%,#03222c00 52%)}
+#stage>header,#say,#rail,#time,#pins{z-index:2}
+#stage>header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:18px max(3vw,16px)}
+.word{font-size:32px;color:#fff;text-decoration:none;margin-right:auto}
+#stage>header a:not(.main,.word){color:#fff;text-decoration:none;padding:10px 0}
+#stage>header a:not(.main,.word):hover{text-decoration:underline;text-underline-offset:5px}
+#say{position:absolute;left:max(3vw,16px);bottom:36px;width:min(500px,44vw)}
+#say h1{font-size:clamp(34px,4.3vw,58px);outline:0}
+#say p{margin-top:14px;max-width:44ch;font-size:17px}
+#hint:not([hidden]){display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:17px;background:#fff;color:#042f3a;font-size:15px;font-weight:500}#hint em{display:none;font-style:normal}
+#line{position:absolute;z-index:2;left:max(3vw,16px);bottom:44px;width:min(560px,48vw);opacity:0;font:400 clamp(28px,3.4vw,46px)/1.12 "Reem Kufi",Figtree,sans-serif;word-spacing:.09em;text-wrap:balance;pointer-events:none}
+#pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pin{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;pointer-events:auto;display:grid;place-items:center}
+.pin i{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid #0b7f8c;box-shadow:0 0 0 2px #fff;transition:transform .2s}
+.pin:hover i,.pin:focus-visible i{transform:scale(1.35)}
+.pin span{position:absolute;bottom:44px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 14px;border-radius:18px;background:#fff;color:#042f3a;font-size:15px;font-weight:500;line-height:1.3}
+.pin.quiet span{opacity:0;visibility:hidden}
+.pin.quiet:hover,.pin:hover{z-index:3}
+.pin.quiet:hover span,.pin.quiet:focus-visible span{opacity:1;visibility:visible}
+.pin.quiet i{width:14px;height:14px;border-width:3px}
+
+/* Depth rail: the rooms, hung at their depth */
+#rail{position:absolute;right:max(3vw,16px);top:50%;transform:translateY(-58%);width:206px;padding:8px 14px;border-radius:26px;background:#042f3ab8}
+#rail ul{list-style:none;margin:0;padding:0;position:relative}
+#rail li{height:46px}
+#rail button{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;height:46px;padding-right:30px}
+#rail button b{font-weight:500}
+#rail button small{font-size:14px;width:44px;text-align:right;order:-1;opacity:.9}
+#rail button:hover b,#rail [aria-current] b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#rail::before{content:"";position:absolute;right:23px;top:31px;bottom:31px;width:2px;background:#fff}
+#sea{position:absolute;right:13px;top:96px;width:22px;height:8px}
+#float{position:absolute;right:14px;top:21px;width:20px;height:20px;border-radius:50%;background:var(--lamp);border:3px solid #fff}
+
+#time{position:absolute;right:max(3vw,16px);bottom:36px;width:min(330px,34vw)}
+#time label{display:flex;justify-content:space-between;margin-bottom:4px}
+#time output{font-variant-numeric:tabular-nums;font-weight:600}
+#hour{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab;touch-action:none}
+#hour::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#9be8e6,#ffc27a 48%,#e0725b 58%,#24407f 78%,#0c1b45);box-shadow:0 0 0 1px #ffffff99}
+#hour::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#9be8e6,#ffc27a 48%,#e0725b 58%,#24407f 78%,#0c1b45);box-shadow:0 0 0 1px #ffffff99}
+#hour::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border:0;border-radius:50%;background:#ffd58f;box-shadow:inset calc(-11px*var(--n)) calc(4px*var(--n)) 0 0 #1b2f66,0 0 0 3px #fff}
+#hour::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#ffd58f;box-shadow:inset calc(-11px*var(--n)) calc(4px*var(--n)) 0 0 #1b2f66,0 0 0 3px #fff}
+
+/* Page */
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+#villas .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+#plan{position:relative;aspect-ratio:1;background:var(--field);border-radius:50%;transition:background-color .6s}
+#plan svg{position:absolute;inset:0;width:100%;height:100%}
+#plan button{position:absolute;width:21%;height:15%;transform:translate(-50%,-50%);border-radius:14px;background:var(--bg);border:2px solid var(--ink);font-size:clamp(13px,1.3vw,16px);font-weight:500;min-height:44px}
+#plan button:hover{background:#fff;color:#042f3a}
+#plan button[aria-pressed=true]{background:var(--lamp);color:#3a2205;border-color:#3a2205}
+#pick h3{font-size:34px;margin:32px 0 10px}
+#pick .lead{color:var(--soft);max-width:52ch;margin-top:16px}
+dl{margin:0}
+#pick dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 30px;padding-top:20px;border-top:2px solid var(--line)}
+#pick dt{color:var(--soft);font-size:15px}
+#pick dd{margin:0;font-family:"Reem Kufi",sans-serif;font-size:clamp(22px,2.4vw,30px);line-height:1.25}
+#know{background:var(--field);transition:background-color .6s}
+#know dl{columns:2;column-gap:clamp(28px,6vw,96px);margin-top:40px}
+#know dl div{break-inside:avoid;padding:0 0 30px}
+#know dt,#pick dd,form output{word-spacing:.09em}#know dt{font-family:"Reem Kufi",sans-serif;font-size:24px;line-height:1.3;margin-bottom:4px}
+#know dd{margin:0;color:var(--soft);max-width:56ch}
+#ask{position:relative;background:#04202d center/cover;color:#fff}
+#ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:end}
+#ask .intro p{margin-top:16px;max-width:40ch}
+form,#done{background:#04202d;padding:clamp(20px,3vw,40px);border-radius:28px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+form label{display:grid;gap:6px;font-size:15px;align-content:start}
+form .wide{grid-column:1/-1}
+form input,form select{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1.5px solid #5f99a4;background:#07303f;color:#fff;font-size:16px;color-scheme:dark}
+form .sum{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:6px}
+form output{font-family:"Reem Kufi",sans-serif;font-size:28px;line-height:1.2}
+form output small{display:block;font:15px/1.4 Figtree,sans-serif;color:#a3c8cd}
+#done h3{font-size:30px;margin-bottom:12px}
+#done .main{margin-top:22px}
+footer{background:#031822;color:#a3c8cd;padding:36px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+footer .word{margin:0 auto 0 0}
+footer a:not(.word){color:#e6f6f5}
+footer p{flex-basis:100%;font-size:15px}
+
+@media(max-width:860px){
+ #stage{background:#03222c;min-height:600px}
+ #stage canvas,#stage .flat{height:calc(100% - 240px)}#clips{bottom:240px}
+ #stage::after{background:linear-gradient(#042f3a99,#042f3a00 18%),linear-gradient(0deg,#03222c 240px,#03222ccc 290px,#03222c00 400px)}
+ #stage>header a.opt{display:none}
+ #rail{top:auto;bottom:14px;left:0;right:0;width:auto;transform:none;padding:0;border-radius:0;background:none;overflow-x:auto;scrollbar-width:none}
+ #rail::before,#sea,#float,#rail small{display:none}
+ #rail ul{display:flex;gap:8px;padding:0 16px;width:max-content}
+ #rail button{padding:0 16px;height:44px;border-radius:22px;background:#042f3acc;text-shadow:none;white-space:nowrap}
+ #rail [aria-current]{background:#fff;color:#042f3a}
+ #rail [aria-current] b,#rail button:hover b{text-decoration:none}
+ #time{left:16px;right:16px;width:auto;bottom:68px}
+ #say{width:auto;right:16px;bottom:158px}
+ #hint:not([hidden]){margin-bottom:12px;padding:5px 13px;font-size:14px}#hint em{display:inline}
+ #line{width:auto;right:16px;bottom:166px}
+ #say p{font-size:16px;margin-top:8px}
+ #villas .in,#ask .in{grid-template-columns:minmax(0,1fr)}
+ #know dl{columns:1}
+}
+@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}#plan button{font-size:13px;width:23%}#pick dl{gap:10px}}
+@media(max-height:640px) and (min-width:861px){#rail li,#rail button{height:38px}#rail::before{top:27px;bottom:27px}#sea{top:80px}#float{top:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="film" aria-label="Tour of the hotel"><div id="stage">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="clips" aria-hidden="true"></div>
+  <header>
+    <a class="word" href="#film">Neap</a>
+    <a class="opt" href="#villas">Villas</a>
+    <a class="opt" href="#know">Good to know</a>
+    <a class="main" href="#ask">Request dates</a>
+  </header>
+  <div id="pins"></div>
+  <div id="say" aria-live="polite">
+    <span id="hint">Scroll to play the film<em>, drag to look around</em></span>
+    <h1 id="title" tabindex="-1">Sleep six metres under the lagoon</h1>
+    <p id="text">Nine villas stand on a ring of pier. Each has a deck above the tide and a bedroom below it. Scroll to dive in, or choose a villa.</p>
+  </div>
+  <p id="line" aria-hidden="true"></p>
+  <nav id="rail" aria-label="Rooms by depth">
+    <ul></ul>
+    <svg id="sea" viewBox="0 0 22 8" aria-hidden="true"><path d="M0 4q2.75-5 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <i id="float"></i>
+  </nav>
+  <div id="time">
+    <label for="hour"><span>Time of day</span><output id="clock" for="hour">3:00 pm</output></label>
+    <input id="hour" type="range" min="0" max="100" value="0">
+  </div>
+</div></section>
+
+<section class="band" id="villas"><div class="in">
+  <div id="plan">
+    <svg viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="var(--ink)"><path d="M286 158 398 104" stroke-width="7"/><circle cx="200" cy="200" r="97" stroke-width="13"/><g id="spokes" stroke-width="7"></g></g></svg>
+  </div>
+  <div id="pick">
+    <h2>Nine villas, one ring</h2>
+    <p class="lead">Every villa has the same four rooms: deck, bedroom, bathroom and a passage to the dive centre. No two are furnished alike, and each faces a different piece of sea.</p>
+    <div aria-live="polite"><h3 id="vname"></h3><p id="vline"></p>
+    <dl><div><dt>Per night</dt><dd id="vrate"></dd></div><div><dt>Floor area</dt><dd id="varea"></dd></div><div><dt>Sleeps</dt><dd id="vsleeps"></dd></div></dl></div>
+    <button class="main" id="dive" type="button"></button>
+  </div>
+</div></section>
+
+<section class="band" id="know"><div class="in">
+  <h2>Good to know before you book</h2>
+  <dl>
+    <div><dt>Getting here</dt><dd>A 40-minute seaplane from the main airport, daylight only. If you land after 3 pm, plan a night in the city first.</dd></div>
+    <div><dt>Pressure and flying</dt><dd>The rooms are kept at surface pressure, so sleeping below doesn't count as a dive. After scuba diving, leave at least 18 hours before your flight.</dd></div>
+    <div><dt>If you have never dived</dt><dd>You don't need to. The reef is in front of the bed, and you can snorkel from the deck ladder. The dive centre also teaches beginners from age ten.</dd></div>
+    <div><dt>Light and sleep</dt><dd>Morning reaches the bedroom blue and slow. A blackout screen closes over the glass, and the reef lights go off at 11 pm.</dd></div>
+    <div><dt>Stairs</dt><dd>A spiral stair of 34 steps is the only way between deck and bedroom, so the villas don't suit wheelchairs or small children.</dd></div>
+    <div><dt>When to come</dt><dd>The water is clearest from January to April. From June to September it is greener, with more wind, and this is when mantas pass.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" id="ask"><div class="in">
+  <div class="intro"><h2>Request your dates</h2><p>Tell us which villa and when. We hold it for 48 hours while you arrange flights, and you pay nothing until you confirm.</p></div>
+  <form id="form">
+    <label class="wide" for="f-villa">Villa<select id="f-villa"></select></label>
+    <label for="f-date">Arrival<input id="f-date" type="date" required></label>
+    <label for="f-nights">Nights<input id="f-nights" type="number" min="2" max="21" value="4" required></label>
+    <label for="f-guests">Guests<select id="f-guests"></select></label>
+    <label for="f-level">Diving experience<select id="f-level"><option>None yet</option><option>Tried it once or twice</option><option>Certified diver</option></select></label>
+    <label class="wide" for="f-email">Email<input id="f-email" type="email" autocomplete="email" required></label>
+    <div class="sum"><output id="total" for="f-villa f-nights"></output><button class="main">Request dates</button></div>
+  </form>
+  <div id="done" hidden tabindex="-1"><h3>Your request is ready</h3><p id="recap"></p><p style="margin-top:12px">Neap is a concept, so nothing was sent and no villa is held.</p><button class="main" id="again" type="button">Start another request</button></div>
+</div></section>
+
+<footer><div class="in"><a class="word" href="#film">Neap</a><a href="#villas">Villas</a><a href="#know">Good to know</a><a href="#ask">Request dates</a><p>Neap is a fictional hotel made as a design concept. Villas, rates and travel details are samples.</p></div></footer>
+
+<script src="img/Ad.js"></script>
+<script src="img/An.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
